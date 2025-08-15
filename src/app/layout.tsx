@@ -33,16 +33,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <Background
-        className={`${alibabaPuHuiTi.variable} ${alibabaPuHuiTi.className} antialiased h-full flex`}
+        className={`${alibabaPuHuiTi.variable} ${alibabaPuHuiTi.className} antialiased h-full flex md:flex-row flex-col`}
       >
-        <div className="px-4 py-4 flex flex-col gap-1 h-full">
+        <div className="px-4 py-4 flex flex-row gap-1 h-full md:flex-col">
           <Link href="/" className="font-bold">
             Capy Guide
           </Link>
           <div className="h-4" />
-          <Link href="/adventurers">
-            Adventurers
-          </Link>
+          <Link href="/adventurers">Adventurers</Link>
         </div>
         <div className="flex-1 px-4 py-4">{children}</div>
       </Background>

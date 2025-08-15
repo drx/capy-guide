@@ -104,7 +104,7 @@ function DustGuide() {
   function HeaderRow() {
     return (
       <tr className="[&_th]:pt-4">
-        <th className="w-[80px]" />
+        <th className="w-[80px] hidden md:table-cell" />
         {Object.keys(adventurers).map((adventurer) => (
           <th key={adventurer} className="px-1">
             <div
@@ -128,14 +128,14 @@ function DustGuide() {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="ml-20 text-2xl font-bold">Level Up Guide</div>
-      <div className="ml-20 max-w-xl">
+      <div className="md:ml-20 text-2xl font-bold">Level Up Guide</div>
+      <div className="md:ml-20 max-w-xl">
         <p>1. Pick the adventurers you own and your active one.</p>
         <p>
           2. Level up your adventurers as below to maximize the passive bonuses.
         </p>
       </div>
-      <div className="text-sm flex flex-wrap gap-2 ml-20 mt-4">
+      <div className="text-sm flex flex-wrap gap-2 md:ml-20 mt-4">
         {Object.keys(adventurers).map((adventurer) => (
           <div
             className={`group hover:scale-110 transition-all hov_er:shadow-lg ${
@@ -167,37 +167,44 @@ function DustGuide() {
           </div>
         ))}
       </div>
-      <table>
-        <tbody>
-          {selectedOptions.map((option, index) => (
-            <Fragment key={index}>
-              {index % 20 === 0 ? <HeaderRow key={index} /> : null}
-              {index % 5 === 0 ? <tr className="h-2" /> : null}
-              <tr key={option.option} className={`hover:bg-[#67192d80]`}>
-                {index % 5 === 0 ? (
-                  <td className="font-bold px-4 rounded-l-md">Level</td>
-                ) : (
-                  <td className="rounded-l-md pl-4" />
-                )}
-                {Object.keys(adventurers).map((adventurer) => (
-                  <td key={adventurer} className="text-right px-2 tabular-nums">
-                    {option.option[adventurer]}
+      <div className="overflow-x-auto max-w-screen">
+        <table>
+          <tbody>
+            {selectedOptions.map((option, index) => (
+              <Fragment key={index}>
+                {index % 20 === 0 ? <HeaderRow key={index} /> : null}
+                {index % 5 === 0 ? <tr className="h-2" /> : null}
+                <tr key={option.option} className={`hover:bg-[#67192d80]`}>
+                  {index % 5 === 0 ? (
+                    <td className="font-bold px-4 rounded-l-md hidden md:table-cell">
+                      Level
+                    </td>
+                  ) : (
+                    <td className="rounded-l-md pl-4 hidden md:table-cell" />
+                  )}
+                  {Object.keys(adventurers).map((adventurer) => (
+                    <td
+                      key={adventurer}
+                      className="text-right px-2 tabular-nums"
+                    >
+                      {option.option[adventurer]}
+                    </td>
+                  ))}
+                  <td className="text-center px-2 tabular-nums">
+                    {option.totalCost.toLocaleString()}
                   </td>
-                ))}
-                <td className="text-center px-2 tabular-nums">
-                  {option.totalCost.toLocaleString()}
-                </td>
-                <td className="text-right px-2 tabular-nums">
-                  {option.totalAtk.toLocaleString()}
-                </td>
-                <td className="text-right px-2 pr-4 tabular-nums last:rounded-r-md">
-                  {option.totalHp.toLocaleString()}
-                </td>
-              </tr>
-            </Fragment>
-          ))}
-        </tbody>
-      </table>
+                  <td className="text-right px-2 tabular-nums">
+                    {option.totalAtk.toLocaleString()}
+                  </td>
+                  <td className="text-right px-2 pr-4 tabular-nums last:rounded-r-md">
+                    {option.totalHp.toLocaleString()}
+                  </td>
+                </tr>
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
