@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  /* --background: #faf3d8;
+  --foreground: #745749; */
+
+
+  --background: #22212c;
+  --foreground: #ededed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #22212c;
+    --foreground: #ededed;
+  }
+}
+
+:has(body) {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-text-stroke: 0.005em black;
+}
+
+.text-4xl.font-bold {
+  -webkit-text-stroke: 0.025em black;
+  letter-spacing: -0.04em;
+}
+
+.text-2xl.font-bold {
+  -webkit-text-stroke: 0.015em black;
+}
